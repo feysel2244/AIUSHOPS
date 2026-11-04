@@ -1,4 +1,4 @@
-﻿-- ─── Quick Sell: casual one-off student listings ────────────────────────────
+-- ─── Quick Sell: casual one-off student listings ────────────────────────────
 -- Any authenticated student can post up to 5 items without a shop.
 -- Buyers purchase through the normal cart + checkout for commission tracking.
 
@@ -31,11 +31,13 @@ CREATE INDEX IF NOT EXISTS quick_listings_category_idx ON public.quick_listings(
 ALTER TABLE public.quick_listings ENABLE ROW LEVEL SECURITY;
 
 -- Public: read active, non-expired listings
+DROP POLICY IF EXISTS "Public can view active quick listings" ON public.quick_listings;
 CREATE POLICY "Public can view active quick listings"
   ON public.quick_listings FOR SELECT
   USING (status = 'active' AND expires_at > now());
 
 -- Admins: read all
+DROP POLICY IF EXISTS "Admins can view all quick listings" ON public.quick_listings;
 CREATE POLICY "Admins can view all quick listings"
   ON public.quick_listings FOR SELECT
   TO authenticated
@@ -47,18 +49,21 @@ CREATE POLICY "Admins can view all quick listings"
   );
 
 -- Authenticated: insert own rows (max-5 enforced in app layer)
+DROP POLICY IF EXISTS "Auth users can create quick listings" ON public.quick_listings;
 CREATE POLICY "Auth users can create quick listings"
   ON public.quick_listings FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = seller_id);
 
 -- Owners: update own rows
+DROP POLICY IF EXISTS "Sellers can update own quick listings" ON public.quick_listings;
 CREATE POLICY "Sellers can update own quick listings"
   ON public.quick_listings FOR UPDATE
   TO authenticated
   USING (auth.uid() = seller_id);
 
 -- Owners: delete own rows
+DROP POLICY IF EXISTS "Sellers can delete own quick listings" ON public.quick_listings;
 CREATE POLICY "Sellers can delete own quick listings"
   ON public.quick_listings FOR DELETE
   TO authenticated

@@ -17,5 +17,4 @@ async function check() {
     console.log(shopsWithSupa.map(s => s.name));
   }
 }
-
 check();
