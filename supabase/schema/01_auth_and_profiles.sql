@@ -35,7 +35,7 @@ CREATE POLICY "Public can view profiles"
 
 -- Profiles: Users update their own profile info
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
-CREATE POLICY "Users can update own profile"
+CREATE POLICY "Users can update own profile"  
   ON public.profiles FOR UPDATE
   TO authenticated
   USING (auth.uid() = id)
