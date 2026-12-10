@@ -8,8 +8,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<link rel="icon" type="image/png" href="/favicon.svg" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 
 <!-- Preconnect to speed up initial first-time load -->
@@ -37,16 +38,8 @@
 <meta name="twitter:description" content="Buy, sell products, and discover services from AIU students." />
 
 <meta name="twitter:image" content="https://aiumarket.com/favicon.svg" />
+  </head>
   <body>
-    <script>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var route = params.get("__route");
-        if (route) {
-          window.history.replaceState({}, "", route);
-        }
-      })();
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     
